@@ -1,0 +1,16 @@
+{
+  "name": "tinytools",
+  "version": "0.1.0",
+  "description": "Small, dependency-free TypeScript utility functions.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
