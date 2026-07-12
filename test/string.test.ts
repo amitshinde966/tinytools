@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { capitalize, squish, truncate } from "../src/string";
+import { slugify as exportedSlugify } from "../src/index";
+import { capitalize, slugify, squish, truncate } from "../src/string";
 
 describe("capitalize", () => {
   it("uppercases the first character", () => {
@@ -29,5 +30,31 @@ describe("truncate", () => {
 describe("squish", () => {
   it("collapses inner whitespace and trims", () => {
     expect(squish("  a \t b\n c  ")).toBe("a b c");
+  });
+});
+
+describe("slugify", () => {
+  it("lowercases the input", () => {
+    expect(slugify("TypeScript")).toBe("typescript");
+  });
+
+  it("replaces runs of whitespace with one hyphen", () => {
+    expect(slugify("one  \t\n two")).toBe("one-two");
+  });
+
+  it("removes characters other than letters, digits, and hyphens", () => {
+    expect(slugify("abc_123!@#-xyz")).toBe("abc123-xyz");
+  });
+
+  it("collapses consecutive hyphens and trims them from the ends", () => {
+    expect(slugify("---one---two---")).toBe("one-two");
+  });
+
+  it("converts the stated example", () => {
+    expect(slugify("  Hello, World!  ")).toBe("hello-world");
+  });
+
+  it("is exported from the package index", () => {
+    expect(exportedSlugify("Index Export")).toBe("index-export");
   });
 });

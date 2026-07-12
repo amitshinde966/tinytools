@@ -18,3 +18,13 @@ export function truncate(s: string, max: number): string {
 export function squish(s: string): string {
   return s.replace(/\s+/g, " ").trim();
 }
+
+/** Convert arbitrary text into a lowercase URL-safe slug. */
+export function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
